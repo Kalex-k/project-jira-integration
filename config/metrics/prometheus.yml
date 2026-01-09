@@ -1,0 +1,25 @@
+# Prometheus Configuration
+# Этот файл нужно разместить в директории с Prometheus
+
+global:
+  scrape_interval: 15s  # Интервал сбора метрик
+  evaluation_interval: 15s  # Интервал оценки правил
+  external_labels:
+    cluster: 'jira-integration'
+    environment: 'development'
+
+# Конфигурация scrape для проекта
+scrape_configs:
+  # Метрики приложения Jira Integration
+  - job_name: 'jira-integration'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['localhost:8082']  # URL приложения
+        labels:
+          application: 'jira-integration'
+          service: 'jira-integration'
+    
+  # Метрики Prometheus (самописные метрики)
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
